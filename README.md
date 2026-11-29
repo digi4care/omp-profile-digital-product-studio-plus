@@ -1,8 +1,8 @@
-# Digital Product Studio Plus Topology
+# Digital Product Studio Plus Profile
 
 Planning-focused variant of the six-domain digital product studio for OMP,
 with traceable requirements-to-architecture-to-delivery planning and a
-read-only OMP acceptance-scope advisor (per `profile/topology.yml`).
+read-only OMP acceptance-scope advisor (per `profile/config.yml`).
 
 ## When to choose it
 
@@ -46,14 +46,14 @@ installer source root:
 
 ```sh
 # Preview the planned changes first
-omp-profile install -t digital-product-studio-plus \
+omp-profile install --profile digital-product-studio-plus \
   --source ./profile \
-  --profile digital-product-studio-plus --dry-run
+  --target-profile digital-product-studio-plus --dry-run
 
 # Install for real
-omp-profile install -t digital-product-studio-plus \
+omp-profile install --profile digital-product-studio-plus \
   --source ./profile \
-  --profile digital-product-studio-plus
+  --target-profile digital-product-studio-plus
 ```
 
 Only `profile/agent/` is installed. Keep profile-specific design records in
@@ -73,7 +73,7 @@ the repository-root `docs/`, outside the source payload.
 
 ## Source of truth
 
-- [Topology manifest](profile/topology.yml) — name, profile, `installable: true`.
+- [Package manifest](profile/config.yml) — name, profile, `installable: true`.
 - [Changelog](profile/CHANGELOG.md) — one package changelog beside the manifest; one dated entry per `version` bump.
 - [Orchestration rules](profile/agent/RULES.md) — routing, proportional planning
   tiers, main-session responsibilities, worker-brief constraints.
