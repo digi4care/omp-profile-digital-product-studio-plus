@@ -1,6 +1,6 @@
 # Digital Product Studio Plus Profile
 
-**Package version:** 2.0.7
+**Package version:** 2.0.8
 
 Planning-focused variant of the six-domain digital product studio for OMP,
 with traceable requirements-to-architecture-to-delivery planning and a
@@ -163,9 +163,11 @@ exact version an update installs.
 
 ## Docs
 
-Profile-specific design records belong in the repository-root [`docs/`](docs/)
-directory. These tracked documents are not installed; only `agent/` is part of
-the installed payload. See the [planning dossier](docs/README.md). Do not put
-profile-specific documentation in the installer's shared `docs/` directory.
-For package authoring, use the installer-maintained [package specification](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-PACKAGE-SPEC.md)
-and [README template](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-README-TEMPLATE.md).
+These are local reference copies of the installer-maintained examples; the
+installer repository is canonical. They are tracked documentation and are not
+installed — only `agent/` is.
+
+- [Package specification](docs/PROFILE-PACKAGE-SPEC.md) — local reference copy
+  of the [canonical specification](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-PACKAGE-SPEC.md).
+- [README template](docs/PROFILE-README-TEMPLATE.md) — local reference copy
+  of the [canonical template](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-README-TEMPLATE.md).

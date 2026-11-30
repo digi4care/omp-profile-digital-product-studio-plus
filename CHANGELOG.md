@@ -5,6 +5,18 @@ documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this package
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.8] - 2026-11-30
+
+### Changed
+
+- Replaced the old profile-specific planning dossier documents in `docs/`
+  with local reference copies of the installer's
+  [`PROFILE-PACKAGE-SPEC.md`](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-PACKAGE-SPEC.md)
+  and
+  [`PROFILE-README-TEMPLATE.md`](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-README-TEMPLATE.md),
+  and updated the root `README.md` to link to those local copies.
+  Documentation-only clarification; no behavioral or contract change.
+
 ## [2.0.7] - 2026-11-30
 
 ### Changed
