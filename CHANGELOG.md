@@ -5,6 +5,19 @@ documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this package
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.9] - 2026-11-30
+
+### Added
+
+- Added [`docs/TRACKER.md`](docs/TRACKER.md), a profile-specific policy that
+  makes GitHub Issues on the profile repository the durable, shared tracker
+  for execution work handed off from local Beads. Local Beads under
+  `.beads/` stays a per-workstation scratch store: the `.beads/` Git
+  exclusion is preserved, and Beads data is never committed or synced
+  without explicit authorization. Version-controlled requirements and
+  decisions remain canonical and are referenced from issues by stable ID.
+  Documentation-only clarification; no behavioral or contract change.
+
 ## [2.0.8] - 2026-11-30
 
 ### Changed

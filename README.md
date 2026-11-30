@@ -1,6 +1,6 @@
 # Digital Product Studio Plus Profile
 
-**Package version:** 2.0.8
+**Package version:** 2.0.9
 
 Planning-focused variant of the six-domain digital product studio for OMP,
 with traceable requirements-to-architecture-to-delivery planning and a
@@ -133,9 +133,9 @@ exact version an update installs.
 
 - Spawning is bounded to main → domain lead → leaf worker
   (`task.maxRecursionDepth: 2` in `agent/config.yml`).
-- The advisor is enabled in `agent/WATCHDOG.yml`, but live advisor runtime
-  status is unverified. This is a non-blocking verification gap; confirm
-  advisor status in your own profile after install.
+- Live `/advisor status` was verified in the active profile on 2026-11-30;
+  this does not verify another machine's provider/model setup. Confirm advisor
+  status in your own profile after install.
 - Model routes in `agent/config.yml` are machine-specific; adjust them when
   applying the overlay on another machine.
 - Worktree isolation applies only when an assignment explicitly requests it
@@ -160,6 +160,7 @@ exact version an update installs.
 | [`agent/WATCHDOG.yml`](agent/WATCHDOG.yml) | Acceptance-scope advisor configuration |
 | [`agent/agents/`](agent/agents/) | Six domain agent definitions |
 | [`agent/skills/`](agent/skills/) | Domain charter skills |
+| [`docs/TRACKER.md`](docs/TRACKER.md) | Durable issue tracking and handoff policy (GitHub Issues canonical; `.beads/` local-only) |
 
 ## Docs
 
@@ -171,3 +172,6 @@ installed — only `agent/` is.
   of the [canonical specification](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-PACKAGE-SPEC.md).
 - [README template](docs/PROFILE-README-TEMPLATE.md) — local reference copy
   of the [canonical template](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-README-TEMPLATE.md).
+- [Durable issue tracking and handoff](docs/TRACKER.md) — profile-specific
+  policy: GitHub Issues is the durable tracker; local Beads under `.beads/`
+  stays scratch-only and out of Git.
