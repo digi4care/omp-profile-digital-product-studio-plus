@@ -1,8 +1,10 @@
-# Digital Product Studio Plus Topology
+# Digital Product Studio Plus Profile
+
+**Package version:** 2.0.0
 
 Planning-focused variant of the six-domain digital product studio for OMP,
 with traceable requirements-to-architecture-to-delivery planning and a
-read-only OMP acceptance-scope advisor (per `topology.yml`).
+read-only OMP acceptance-scope advisor (per `config.yml`).
 
 ## When to choose it
 
@@ -10,9 +12,10 @@ Choose Plus when you want planning depth that scales with scope, uncertainty,
 impact, and reversibility, durable ID-anchored traceability from requirements
 through architecture to verification, and an independent read-only advisor
 that audits acceptance-scope coverage. Choose
-[`digital-product-studio`](../digital-product-studio/) for the lighter
-baseline studio, or [`teddy`](../teddy/) for conditional architecture
-planning without the advisor and traceability model.
+`digital-product-studio` for the lighter baseline studio, or `teddy` for
+conditional architecture planning without the advisor and traceability model.
+These are separate profile repositories; sibling profile repository names are
+digital-product-studio and teddy.
 
 ## How it works
 
@@ -34,24 +37,37 @@ planning without the advisor and traceability model.
   and preserve history (`agent/RULES.md`).
 - **Acceptance-scope advisor** — a read-only OMP advisor (main scope,
   `agent-end`, `read`/`grep`/`glob`) audits final acceptance-scope coverage;
-  it does not approve work (`agent/WATCHDOG.yml`, `agent/config.yml`).
+  it does not approve work (`agent/WATCHDOG.yml`,
+  `agent/config.yml`).
 
 ## Installation
 
-Requires the `omp-topology` CLI (see the repository README for install
-instructions):
+Requires the `omp-profile` CLI (see the installer repository README for install
+instructions). Run these commands from the repository root; the repository root
+is the installer source root:
 
 ```sh
 # Preview the planned changes first
-omp-topology install -t digital-product-studio-plus \
-  --source github:digi4care/omp-topologies \
-  --profile digital-product-studio-plus --dry-run
+omp-profile install --profile digital-product-studio-plus \
+  --source . \
+  --target-profile digital-product-studio-plus --dry-run
 
 # Install for real
-omp-topology install -t digital-product-studio-plus \
-  --source github:digi4care/omp-topologies \
-  --profile digital-product-studio-plus
+omp-profile install --profile digital-product-studio-plus \
+  --source . \
+  --target-profile digital-product-studio-plus
 ```
+
+To install directly from GitHub, use the remote source form instead:
+
+```sh
+omp-profile install --profile digital-product-studio-plus \
+  --source github:digi4care/omp-profile-digital-product-studio-plus \
+  --target-profile digital-product-studio-plus
+```
+
+Only `agent/` is installed. Keep profile-specific design records in the
+repository-root `docs/`, outside the source payload.
 
 ## Limits
 
@@ -67,9 +83,8 @@ omp-topology install -t digital-product-studio-plus \
 
 ## Source of truth
 
-- [Topology manifest](topology.yml) — name, profile, `installable: true`.
-- [Changelog](CHANGELOG.md) — per-topology version history; one dated entry
-  per `version` bump.
+- [Package manifest](config.yml) — name, profile, `installable: true`.
+- [Changelog](CHANGELOG.md) — one package changelog at the repository root; one dated entry per `version` bump.
 - [Orchestration rules](agent/RULES.md) — routing, proportional planning
   tiers, main-session responsibilities, worker-brief constraints.
 - [Agent config](agent/config.yml) — task concurrency/recursion limits,
@@ -79,3 +94,5 @@ omp-topology install -t digital-product-studio-plus \
 - Domain definitions: [agents](agent/agents/) and
   [charter skills](agent/skills/) for Product Strategy, Engineering, QA,
   Design, Content, and Marketing.
+
+The repository root is the installer source root, holding the package manifest, changelog, `agent/`, this human-facing README, and `docs/`. The profile-specific planning dossier is in [`docs/README.md`](docs/README.md).
