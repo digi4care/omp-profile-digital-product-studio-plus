@@ -5,6 +5,73 @@ documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this package
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.5] - 2026-11-30
+
+### Changed
+
+- Added a separate `## For AI agents` section to the root `README.md` with
+  the CLI-operational guidance required by the installer
+  `PROFILE-README-TEMPLATE.md` (§For AI agents), complementing the existing
+  profile-rules guidance for coding agents: install `omp-profile` using the
+  installer instructions; follow the README `## Installation`/`## Updating`
+  sections; use the user-specified source (`--source`) and target profile
+  (`--target-profile`) instead of assuming defaults; discover the correct
+  existing install ID with `omp-profile profiles list` and ask the user when
+  it is unclear; preview installs with `--dry-run`; and install or update
+  only when the user explicitly requests it. Documentation-only
+  clarification; no behavioral or contract change.
+
+## [2.0.4] - 2026-11-30
+
+### Changed
+
+- Expanded the root `README.md` coding-agent guidance into actionable
+  directions grounded in the profile's own source rules: `agent/RULES.md`
+  (routing by domain, user-approved brief/baseline as the single source of
+  truth, proportional planning depth, main-session cross-domain coordination,
+  bounded leaf workers with `maxRecursionDepth: 2` from `agent/config.yml`,
+  material scope-change approval, pausing when the baseline is unclear, and
+  the read-only advisor boundary) plus the role-specific duties defined in
+  `agent/agents/*.md` and `agent/skills/*/SKILL.md`. Documentation-only
+  clarification; no behavioral or contract change.
+
+## [2.0.3] - 2026-11-30
+
+### Changed
+
+- Updated the root `README.md` per the latest installer README template:
+  added a concise coding-agent orientation noting the README helps coding
+  agents orient to the profile's roles, boundaries, and source-of-truth
+  files, and removed the sibling-profile comparison claims that are not
+  verifiable from this profile's own source files. Documentation-only
+  clarification; no behavioral or contract change.
+
+## [2.0.2] - 2026-11-30
+
+### Changed
+
+- Clarified the root `README.md` `## Updating` section: `status` reports
+  source freshness, not a package-version increase, and the source
+  `config.yml` version must be checked; `--version` is described as an exact
+  version assertion with no downgrade, applying to the existing install only.
+- Clarified the root `README.md` installation section: `PROFILE_SOURCE` may
+  be `github:OWNER/REPO` in addition to `.`. Documentation-only clarification
+  only; no behavioral or contract change.
+
+## [2.0.1] - 2026-11-30
+
+### Changed
+
+- Updated the root `README.md` to the current installer README template and
+  instructions from
+  [`PROFILE-README-TEMPLATE.md`](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-README-TEMPLATE.md)
+  and
+  [`PROFILE-PACKAGE-SPEC.md`](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-PACKAGE-SPEC.md):
+  `## Intended use` heading, installation commands using the
+  `PROFILE_SLUG`/`PROFILE_SOURCE`/`OMP_PROFILE` environment variables, an
+  `## Updating` section, and dedicated `## Docs` guidance. Documentation-only
+  clarification only; no behavioral or contract change.
+
 ## [2.0.0] - 2026-11-30
 
 ### Changed
