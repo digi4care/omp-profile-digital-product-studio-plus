@@ -5,6 +5,28 @@ documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this package
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.7] - 2026-11-30
+
+### Changed
+
+- Updated the root `README.md` to link directly to the installer's
+  canonical
+  [`PROFILE-PACKAGE-SPEC.md`](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-PACKAGE-SPEC.md)
+  and
+  [`PROFILE-README-TEMPLATE.md`](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-README-TEMPLATE.md)
+  instead of duplicating their content, and corrected the displayed README
+  version, which was stale at 2.0.5, to the current package version.
+  Documentation-only clarification; no behavioral or contract change.
+
+## [2.0.6] - 2026-11-30
+
+### Changed
+
+- Cleaned the planning dossier documentation: removed obsolete
+  planning-history details and stale path references that no longer reflect
+  the repository, while retaining the current planning guidance. No
+  behavioral or contract change.
+
 ## [2.0.5] - 2026-11-30
 
 ### Changed

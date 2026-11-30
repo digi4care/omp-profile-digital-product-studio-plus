@@ -1,7 +1,7 @@
 # Digital Product Studio Plus — Requirements and Traceability
 
-> Approved Plus guidance. The topology is installed in the isolated Plus user-level agent directory. `/advisor status` remains unverified because startup stopped at provider/model setup.
-> Dossier location history (2026-11-24): moved from the tracked root path `docs/digital-product-studio-plus/` to `topologies/digital-product-studio-plus/docs/` (then local-only/ignored by design). On 2026-11-27, it was relocated into this profile repository's `profiles/standalone/omp-profile-digital-product-studio-plus/docs/`; its current repository-relative location is `docs/`. References to the original root path below are historical.
+> Approved Plus guidance. The read-only advisor's live runtime status is unverified because provider/model setup prevented confirmation; this is a non-blocking verification gap.
+
 
 ## 1. Principle
 

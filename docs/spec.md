@@ -1,9 +1,8 @@
 # Digital Product Studio Plus — Specification
 
-> Status: approved and installed in the isolated Plus profile at `/home/digi4care/.omp/profiles/digital-product-studio-plus/agent`; live `/advisor status` remains unverified pending provider/model setup in that profile.
-> Topology source: this profile repository root (`../`); the original implementation source was `topologies/digital-product-studio-plus/`.
-> Companion documents: [plan.md](plan.md), [requirements-and-traceability.md](requirements-and-traceability.md).
-> Dossier location history (2026-11-24): moved from the tracked root path `docs/digital-product-studio-plus/` to `topologies/digital-product-studio-plus/docs/` (then local-only/ignored by design). On 2026-11-27, the dossier was relocated into this profile repository's `profiles/standalone/omp-profile-digital-product-studio-plus/docs/`; its current repository-relative location is `docs/`. References to the original root path below describe the approval-time location.
+> Status: approved Plus profile. Live `/advisor status` is unverified pending provider/model setup; this is a known, non-blocking verification gap.
+> Profile sources: this repository's `agent/` subtree; companion documents are [plan.md](plan.md) and [requirements-and-traceability.md](requirements-and-traceability.md).
+
 
 ## 1. Purpose
 
@@ -85,45 +84,14 @@ Engineering and QA operate as a continuous delivery loop after the applicable ex
 
 ## 7. Approval and escalation model
 
-- The user approved this Plus topology and the read-only acceptance-scope advisor; the Plus topology is now installed in the isolated Plus profile, and live `/advisor status` there remains unverified pending provider/model setup.
+- The Plus profile is approved. Live `/advisor status` remains unverified pending provider/model setup; this is a known, non-blocking verification gap.
 - Once a software assignment’s applicable brief/scope is approved, the agents proceed within it; there is no user approval per document, epic, story, test, slice, or verification result.
 - Existing Product Strategy approval of a product brief before downstream build remains unchanged: it is one approval of the complete execution baseline (scope, acceptance criteria, non-goals, material constraints); no build starts before approval and no per-artifact approvals are added.
 - Main agent routes material decisions outside current authority and material changes to approved scope to the user, groups related decisions, lets unaffected work proceed, and pauses work affected by an open decision.
 - Existing main-agent approvals for broad/long QA runs remain internal execution controls, not additional user approval gates.
 
-## 8. Configured Plus topology paths
 
-Only the `digital-product-studio-plus` copy is in scope. The change is confined to two allowed roots:
-- The dossier's approval-time location was `docs/digital-product-studio-plus/`; it now resides in this profile repository's `profiles/standalone/omp-profile-digital-product-studio-plus/docs/` (repository-relative `docs/`).
-- `topologies/digital-product-studio-plus/` — the new Plus topology copy, comprising `topology.yml` and the full `agent/` subtree copied from the original topology.
-
-Within the topology copy, exactly seven files differ from the original topology, in two distinct groups:
-
-1. **Manifest/metadata change (one file):** `topologies/digital-product-studio-plus/topology.yml` is an intentional Plus manifest/metadata change, not an unchanged baseline copy: it carries the copy's own `name: digital-product-studio-plus`, `profile: digital-product-studio-plus`, and `installable: true`, so the Plus topology installs as its own isolated profile.
-2. **Agent-overlay behavior edits (six files):** within the `agent/` subtree, the intended Plus-specific behavior changes are exactly these six files:
-   - `topologies/digital-product-studio-plus/agent/RULES.md`
-   - `topologies/digital-product-studio-plus/agent/config.yml`
-   - `topologies/digital-product-studio-plus/agent/WATCHDOG.yml`
-   - `topologies/digital-product-studio-plus/agent/skills/product-strategy-charter/SKILL.md`
-   - `topologies/digital-product-studio-plus/agent/skills/engineering-charter/SKILL.md`
-   - `topologies/digital-product-studio-plus/agent/skills/qa-charter/SKILL.md`
-
-All other files under the two allowed roots — the remaining agent/charter files in the `agent/` subtree — form the unmodified baseline carried over from the original topology; copying them creates no behavior change. The roster uses OMP's supported nested `agent/WATCHDOG.yml` asset location; the repository installer copies nested paths under `agent/` into the selected agent directory. The original `digital-product-studio` topology (its source tree and its docs) is explicitly outside scope and remains untouched.
-
-## 9. Acceptance criteria for this Plus topology change
-
-1. The original change was confined to the two allowed roots defined in §8 — `docs/digital-product-studio-plus/` (the dossier's approval-time root; the dossier now resides in this profile repository's `docs/`) and `topologies/digital-product-studio-plus/`; within the topology copy, changes relative to the original topology are limited to the seven files described in §8 — the intentional `topology.yml` manifest/metadata change (the copy's own name/profile and `installable: true`) plus the six agent-overlay behavior edits — and all other copied files are the unmodified baseline; the original `digital-product-studio` topology remains untouched.
-2. All six domain roles, topology-agent tool permissions, spawn policies, recursion limits, and existing approval authority remain intact; the OMP advisor is separate, main-scoped, read-only, and advisory.
-3. Brainstorm sources and Product Strategy handoffs preserve provenance, facts/assumptions, requirements, decisions, and open questions without forwarding full transcripts to every agent.
-4. Stable IDs connect requirements to relevant architecture elements/decisions, epics/stories/issues, acceptance criteria, verification, and evidence. Small work retains this chain without a heavyweight plan.
-5. Product Strategy owns requirement meaning; the main records its structured output without re-synthesizing it; Engineering owns technical architecture; QA owns verification mapping; Content edits approved prose only; main integrates, not authors every artifact.
-6. Domain owners perform content-specific gap checks; QA reviews traceability/verification coverage; Engineering may use an existing bounded worker for high-risk technical critique; main checks cross-domain gaps rather than line-reviewing all documents.
-7. Engineering and QA can build/test/verify slices within approved scope without user approval per step; only material changes to approved scope or user-owned decisions are escalated, with affected work paused and unaffected work continuing.
-8. The advisor compares the full acceptance baseline, QA scope/report, target topology/profile/paths/revision, and completion claim; uncovered criteria remain `not verified`; advice never approves work.
-9. Planning thresholds, scale-up/down rules, change control, context-minimal handoffs, and artifact ownership are explicit and usable.
-10. The Plus topology manifest is `installable: true`; the topology is installed only into the isolated Plus profile and no install or change to the original `digital-product-studio` topology occurs as part of this change.
-
-## 10. Open decisions
+## 8. Open decisions
 
 - Reuse each consuming project's docs layout and status vocabulary where practical; where none exists, create only the registers required by the selected planning level.
 - Use the target project’s existing issue tracker for delivery. Do not treat Beads as the canonical requirements store unless its data is versioned/persistent in that target environment.

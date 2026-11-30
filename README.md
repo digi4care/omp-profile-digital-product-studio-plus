@@ -1,6 +1,6 @@
 # Digital Product Studio Plus Profile
 
-**Package version:** 2.0.5
+**Package version:** 2.0.7
 
 Planning-focused variant of the six-domain digital product studio for OMP,
 with traceable requirements-to-architecture-to-delivery planning and a
@@ -133,9 +133,9 @@ exact version an update installs.
 
 - Spawning is bounded to main → domain lead → leaf worker
   (`task.maxRecursionDepth: 2` in `agent/config.yml`).
-- The advisor is configured (`advisor.enabled: true`, `agent/WATCHDOG.yml`),
-  but this repository ships no runtime verification of advisor behavior;
-  confirm advisor status in your own profile after install.
+- The advisor is enabled in `agent/WATCHDOG.yml`, but live advisor runtime
+  status is unverified. This is a non-blocking verification gap; confirm
+  advisor status in your own profile after install.
 - Model routes in `agent/config.yml` are machine-specific; adjust them when
   applying the overlay on another machine.
 - Worktree isolation applies only when an assignment explicitly requests it
@@ -167,3 +167,5 @@ Profile-specific design records belong in the repository-root [`docs/`](docs/)
 directory. These tracked documents are not installed; only `agent/` is part of
 the installed payload. See the [planning dossier](docs/README.md). Do not put
 profile-specific documentation in the installer's shared `docs/` directory.
+For package authoring, use the installer-maintained [package specification](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-PACKAGE-SPEC.md)
+and [README template](https://github.com/digi4care/omp-profile-installer/blob/main/omp-profile-example/docs/PROFILE-README-TEMPLATE.md).
