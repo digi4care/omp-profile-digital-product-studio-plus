@@ -5,6 +5,22 @@ documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this package
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-03
+
+### Added
+
+- Added the installer authoring-kit schema aid for the OMP overlay:
+  `agent/profile-config.schema.json` is copied verbatim from the kit's
+  example package, and `agent/config.yml` now starts with the YAML Language
+  Server modeline `# yaml-language-server: $schema=./profile-config.schema.json`
+  so editors can validate the overlay against the kit's narrow schema. The
+  schema is a kit-owned editor aid for the `extensions` property only, not a
+  complete OMP `config.yml` schema. Added the matching `extensions: []`
+  declaration to `agent/config.yml` per the kit convention for profiles that
+  ship no extensions. Updated the root `README.md` `**Package version:**`
+  display from 2.1.0 to 2.1.1 to match the manifest. No behavioral or
+  contract change.
+
 ## [2.0.9] - 2026-11-30
 
 ### Added

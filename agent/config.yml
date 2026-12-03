@@ -1,6 +1,10 @@
+# yaml-language-server: $schema=./profile-config.schema.json
 # Portable OMP agent overlay — NOT a replacement for the user's full config.
 # Only overrides are listed here. See ~/.omp config for providers, secrets,
 # and everything else.
+
+# Kit convention: declare extension entrypoints; [] when none are shipped.
+extensions: []
 
 task:
   eager: always        # spawn subagents immediately when slices are ready

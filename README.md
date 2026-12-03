@@ -1,6 +1,6 @@
 # Digital Product Studio Plus Profile
 
-**Package version:** 2.0.9
+**Package version:** 2.1.1
 
 Planning-focused variant of the six-domain digital product studio for OMP,
 with traceable requirements-to-architecture-to-delivery planning and a
